@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise ❤️</title>
+
+<style>
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ff6a88, #ff99ac);
+    overflow: hidden; /* Prevents scrollbars during animations */
+    color: white;
+}
+
+/* Page Container Setup */
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    opacity: 0;
+    /* Default state is hidden to the right */
+    transform: translateX(100%);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Active Page */
+.page.active {
+    opacity: 1;
+    transform: translateX(0);
+    z-index: 10;
+}
+
+/* Passed Page (Slides out to the left) */
+.page.passed {
+    opacity: 0;
+    transform: translateX(-100%);
+}
+
+/* Glassmorphism Box */
+.box {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    padding: 30px 20px;
+    text-align: center;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Typography */
+h1 {
+    font-size: 26px;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+h2 {
+    font-size: 20px;
+    color: #ffd700;
+    margin: 10px 0;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-top: 10px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.details {
+    font-size: 14px;
+    background: rgba(255,255,255,0.2);
+    padding: 5px 15px;
+    border-radius: 20px;
+    display: inline-block;
+    margin: 10px 0;
+}
+
+/* Buttons and Links */
+button, .action-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #ff4d6d;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+button:hover, .action-link:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    background: #fff0f3;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+/* Photo Styling */
+.photo {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 15px auto;
+    border: 4px solid white;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+/* Floating Hearts Animation */
+.heart {
+    position: fixed;
+    color: #ff2a55;
+    font-size: 18px;
+    animation: float 5s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+    text-shadow: 0 0 5px rgba(255,255,255,0.5);
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    20% { opacity: 0.8; }
+    80% { opacity: 0.8; }
+    100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1"><div class="box">
+    <h1>Hey My Love ❤️</h1>
+    <p>
+        From the day you came into my life, everything changed 💖<br>
+        You brought happiness, peace, and love 🌍<br>
+        Every moment with you feels magical ✨
+    </p>
+    <button onclick="next(1)">Next ➤</button>
+</div></div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2"><div class="box">
+    <h1>Do You Know? 💕</h1>
+    <p>
+        I fall in love with you every single day 😍<br>
+        Your smile is my happiness 😊<br>
+        Your voice is my peace 🎶
+    </p>
+    <button onclick="next(2)">Next ➤</button>
+</div></div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3"><div class="box">
+    <h1>Little Things 💫</h1>
+    <p>
+        The way you smile 😍<br>
+        The way you talk 💕<br>
+        The way you care ❤️<br>
+        Everything about you is perfect ✨
+    </p>
+    <button onclick="next(3)">Next ➤</button>
+</div></div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4"><div class="box">
+    <h1>My Feelings 💖</h1>
+    <p>
+        I can't express how much you mean to me ❤️<br>
+        You are not just special… you are everything 💫<br>
+        My heart belongs to you 💓
+    </p>
+    <button onclick="next(4)">Next ➤</button>
+</div></div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5"><div class="box">
+    <h1>My Promise 🤝</h1>
+    <p>
+        I promise to always stand by your side ❤️<br>
+        In every moment and every situation 💯<br>
+        I will never leave you 💖
+    </p>
+    <button onclick="next(5)">Next ➤</button>
+</div></div>
+
+<!-- PAGE 6 -->
+<div class="page" id="p6"><div class="box">
+    <h1>You & Me 💕</h1>
+    <p>
+        Together we create beautiful memories ✨<br>
+        Together we grow stronger 💪<br>
+        Together we are perfect ❤️
+    </p>
+    <button onclick="next(6)">Next ➤</button>
+</div></div>
+
+<!-- PAGE 7 -->
+<div class="page" id="p7"><div class="box">
+    <h1>Future Dreams 🌍</h1>
+    <p>
+        I see my future with you 💖<br>
+        Laughing together 😊<br>
+        Living together ❤️<br>
+        Forever together 💕
+    </p>
+    <button onclick="next(7)">Next ➤</button>
+</div></div>
+
+<!-- PAGE 8 -->
+<div class="page" id="p8"><div class="box">
+    <h1>One Truth 💫</h1>
+    <p>
+        No matter what happens ❤️<br>
+        No matter where we go 🌍<br>
+        I will always love you 💖
+    </p>
+    <button onclick="next(8)">Next ➤</button>
+</div></div>
+
+<!-- PAGE 9 -->
+<div class="page" id="p9"><div class="box">
+    <h1>Almost There 🎁</h1>
+    <p>
+        Today is a very special day 🎂<br>
+        Because someone very special was born ❤️<br>
+        Ready for the surprise? 😍
+    </p>
+    <button onclick="next(9)">Final ➤</button>
+</div></div>
+
+<!-- PAGE 10 FINAL -->
+<div class="page" id="p10"><div class="box">
+    <h1>🎉 Happy Birthday 🎂❤️</h1>
+
+    <h2>Aslaliya Hasu Ghansyambhai</h2>
+    <div class="details">📅 11-05-2008 &nbsp;|&nbsp; 🎈 18 Years Old</div>
+
+    <!-- Fallback image provided in case the ibb link fails -->
+    <img class="photo" src="https://i.ibb.co/bR1ThX3n/Screenshot-2026-0506-162127.png" alt="Birthday Photo" onerror="this.src='https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=400&q=80'">
+
+    <p>
+        You are my life, my love, my everything 💖<br>
+        Every moment with you feels like a dream ✨<br>
+        I am so lucky to have you ❤️<br><br>
+        You make my world brighter 🌍<br>
+        You make my life meaningful 💫<br>
+        I promise to love you forever 💕<br><br>
+        <strong>Happy 18th Birthday my jaan! 🎂❤️</strong>
+    </p>
+    
+    <div class="button-group">
+        <!-- Replay Button -->
+        <button onclick="restart()">↺ Replay</button>
+        <!-- Example Link (Mailto or WhatsApp can go here) -->
+        <a href="mailto:?subject=Happy Birthday!&body=Sending you lots of love on your special day!" class="action-link">💌 Send Wish</a>
+    </div>
+</div></div>
+
+<script>
+// Function to move to the next slide
+function next(n) {
+    const currentPage = document.getElementById("p" + n);
+    const nextPage = document.getElementById("p" + (n + 1));
+    
+    if (currentPage && nextPage) {
+        currentPage.classList.remove("active");
+        currentPage.classList.add("passed"); // Slides to the left
+        
+        nextPage.classList.add("active"); // Slides in from the right
+    }
+}
+
+// Function to restart the presentation
+function restart() {
+    // Reset all pages to default state
+    for (let i = 1; i <= 10; i++) {
+        let page = document.getElementById("p" + i);
+        if (page) {
+            page.classList.remove("active", "passed");
+        }
+    }
+    // Make page 1 active again
+    setTimeout(() => {
+        document.getElementById("p1").classList.add("active");
+    }, 50);
+}
+
+// Function to generate floating hearts in the background
+function createHeart() {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    
+    // Mix of different heart emojis for variety
+    const emojis = ["❤️", "💖", "💕", "✨"];
+    heart.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+    
+    // Random horizontal position
+    heart.style.left = Math.random() * 100 + "vw";
+    
+    // Random animation duration between 4s and 7s
+    heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    
+    document.body.appendChild(heart);
+    
+    // Remove heart after animation finishes to prevent DOM buildup
+    setTimeout(() => heart.remove(), 7000);
+}
+
+// Create a new heart every 400 milliseconds
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
